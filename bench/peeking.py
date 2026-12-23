@@ -13,6 +13,7 @@ from bench.common import SIMULATIONS, in_batches, rate, run_all, save
 
 ALPHA = 0.05
 LOOKS = (1, 2, 5, 10, 20, 50, 100)
+LOOKS_SIMULATIONS = 40_000  # more than elsewhere, to compare with the exact answer
 PLANNED = 10_000
 HORIZON = 20_000  # keep looking to twice the planned size
 FIRST_LOOKS = (100, 500, 2_000)
@@ -55,7 +56,7 @@ def number_of_looks():
         return {"fixed": excludes(estimate, fixed_width(estimate, ALPHA)),
                 "valid": excludes(estimate, always_valid_width(estimate, PLANNED, ALPHA))}
 
-    seen = in_batches(simulate, PLANNED, 2000)
+    seen = in_batches(simulate, PLANNED, 2000, LOOKS_SIMULATIONS)
     rows = []
     for looks in LOOKS:
         at = np.arange(100 // looks - 1, 100, 100 // looks)
@@ -136,7 +137,8 @@ def main() -> None:
     errors = run_all(always_valid_error, [(i, kind, share) for i, (kind, share) in enumerate(
         (kind, share) for kind in kinds for share in (0.5, 0.1))])
     save("peeking", started, load, {
-        "settings": {"alpha": ALPHA, "simulations": SIMULATIONS, "planned_users": PLANNED, "horizon": HORIZON,
+        "settings": {"alpha": ALPHA, "simulations": SIMULATIONS, "simulations_number_of_looks": LOOKS_SIMULATIONS,
+                     "planned_users": PLANNED, "horizon": HORIZON,
                      "look_every": 100, "cost_metric": "minutes", "cost_planned_lift": LIFT},
         "number_of_looks": number_of_looks(),
         "always_valid_error": errors,

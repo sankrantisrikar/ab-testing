@@ -14,7 +14,7 @@ cd ab-testing
 make demo
 ```
 
-Needs Python 3.13 (tested on macOS). No API key and no account. All users are simulated.
+Needs Python 3.13 (tested on macOS and in a 2-core Linux container). No API key and no account. All users are simulated.
 
 ## The problem
 

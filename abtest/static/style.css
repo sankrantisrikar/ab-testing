@@ -95,6 +95,8 @@ button:disabled, select:disabled { color: var(--soft); background: var(--sunk); 
 .sheet { background: var(--sheet); border-radius: var(--radius); padding: var(--s3) var(--s4); min-width: 0; }
 #evidence, #numbers { grid-column: 1 / -1; }
 
+#verdict-short { display: none; margin: 0 0 var(--s1); font-weight: 700; }
+.legend b { font-weight: 400; }
 .legend { display: flex; flex-wrap: wrap; gap: 0 var(--s3); font-size: .875rem; color: var(--soft); }
 .legend span { display: inline-flex; align-items: center; gap: .4rem; }
 .key { width: 22px; height: 12px; display: inline-block; }
@@ -124,7 +126,7 @@ button:disabled, select:disabled { color: var(--soft); background: var(--sunk); 
 input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
 
 #verdict { font-size: 1.3rem; font-weight: 700; line-height: 1.25; margin: 0; }
-#verdict[data-tone="yes"] { color: var(--yes); } #verdict[data-tone="no"] { color: var(--no); } #verdict[data-tone="wait"] { color: var(--wait); }
+[data-tone="yes"] { color: var(--yes); } [data-tone="no"] { color: var(--no); } [data-tone="wait"] { color: var(--wait); }
 #reason { margin: var(--s1) 0 var(--s2); }
 dl { margin: 0 0 var(--s3); border-top: 1px solid var(--line); }
 dl div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--s2); padding: .3rem 0; border-bottom: 1px solid var(--line); font-size: .925rem; }
@@ -159,6 +161,8 @@ th { color: var(--soft); font-weight: 500; }
 #guide p { margin: 0; } #guide-count { font-size: .875rem; opacity: .85; }
 #guide-count, #guide-title, #guide-text { grid-column: 1; }
 #guide .buttons { grid-column: 2; grid-row: 1 / 4; display: flex; gap: var(--s2); align-items: center; }
+#guide button { background: transparent; color: inherit; border-color: currentColor; } #guide button.primary { background: var(--page); color: var(--ink); }
+#guide button:disabled { opacity: .6; }
 #guide :focus-visible { outline-color: var(--page); } #guide-title:focus { outline: none; }
 footer { color: var(--soft); font-size: .875rem; }
 
@@ -169,7 +173,7 @@ footer { color: var(--soft); font-size: .875rem; }
   .sheet { padding: var(--s3); }
   #controls label { flex: 1 1 100%; } #controls select { width: 100%; }
   .day { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s3); } .day label { grid-column: 1 / -1; }
-  .swipe { display: block; }
+  .swipe, #verdict-short { display: block; }
   #guide { grid-template-columns: minmax(0, 1fr); padding: var(--s2) var(--s3) var(--s3); gap: var(--s1); font-size: .925rem; }
   #guide .buttons { grid-column: 1; grid-row: auto; }
 }

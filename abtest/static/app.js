@@ -80,7 +80,7 @@ function decision() {
     return ["no", "✕ Do not use this adjustment", "The \"past\" behaviour differs between the arms, so the page has probably changed it. Adjusting by it removes part of the real effect. Use the plain difference."];
   }
   if (word === "too early") return ["wait", "● Too early", `No decision before ${whole(result.first_look)} users.`];
-  if (word === "keep running") return ["wait", "● Keep running", "The always-valid interval still includes zero. Looking has cost nothing."];
+  if (word === "keep running") return ["wait", "● Keep running", "The always-valid interval still includes zero. Looking again tomorrow is safe."];
   if (word === "no clear difference") return ["wait", "● No clear difference", "The planned end. The always-valid interval never excluded zero."];
   const up = word === "better", when = state.day === day ? "The always-valid interval excludes zero." : `You could have stopped on day ${day}. The later days are shown only for comparison.`;
   return [up ? "yes" : "no", up ? "▲ Stop: the new page is better" : "▼ Stop: the new page is worse", when];
@@ -90,10 +90,10 @@ function events() {
   const a = chosen(), truth = result.true_effect, list = [];
   const real = (day) => {
     const up = a.effect[day - 1] > 0;
-    return truth === 0 ? "a false alarm" : up === truth > 0 ? "and the effect is real" : "in the wrong direction";
+    return truth === 0 ? "This is a false alarm." : up === truth > 0 ? "The effect is real." : "But it points the wrong way.";
   };
-  if (a.day_peeking_stops) list.push([a.day_peeking_stops, `The ordinary interval excludes zero. Stopping here would be ${real(a.day_peeking_stops) === "a false alarm" ? "a false alarm." : "a guess: this interval allows only one look."}`]);
-  if (a.day_valid_stops) list.push([a.day_valid_stops, `The always-valid interval excludes zero: ${real(a.day_valid_stops)}.`]);
+  if (a.day_peeking_stops) list.push([a.day_peeking_stops, `The ordinary interval excludes zero. ${truth === 0 ? "Stopping here would be a false alarm." : "But it allows only one look, at the end."}`]);
+  if (a.day_valid_stops) list.push([a.day_valid_stops, `The always-valid interval excludes zero. ${real(a.day_valid_stops)}`]);
   if (result.day_split_alarm) list.push([result.day_split_alarm, "The split alarm rings: users are missing."]);
   if (result.day_covariate_alarm && state.analysis === "cuped") list.push([result.day_covariate_alarm, "Past behaviour differs between the arms. It should not."]);
   list.push([result.control.length, `The planned end. One ordinary look today: ${a.fixed_at_the_end ? "excludes" : "includes"} zero.`]);
@@ -114,6 +114,7 @@ function render() {
   $("lesson").textContent = `${result.lesson} Plan: ${result.control.length} days, ${whole(result.users_per_day)} new users a day, split 50/50.`
     + (result.smallest_effect ? ` One look at the end would find an effect of ${result.smallest_effect.toFixed(2)} minutes 80% of the time.` : "");
   $("chart-title").textContent = `Effect of the new page, in ${units()}`;
+  $("truth-key").textContent = result.true_effect === 0 ? "True effect: zero" : "True effect";
   $("repeats").textContent = repeats();
   renderTable();
   renderDay();
@@ -125,7 +126,8 @@ function renderDay() {
   $("day-text").textContent = state.day;
   $("day").setAttribute("aria-valuetext", `Day ${state.day}: ${title}`);
   $("verdict").textContent = title;
-  $("verdict").dataset.tone = tone;
+  $("verdict-short").textContent = `Day ${state.day}: ${title}`;
+  $("verdict").dataset.tone = $("verdict-short").dataset.tone = tone;
   $("reason").textContent = reason;
   const users = result.control[i] + result.treatment[i];
   const facts = [
@@ -168,7 +170,7 @@ function renderTable() {
 
 function renderEvidence() {
   const { groups, target, simulations } = evidence.calibration, end = 0.45, place = (value) => `${Math.min(100, 100 * value / end)}%`;
-  $("evidence-note").textContent = `Share of ${whole(simulations)} simulated experiments per row that claimed an effect although there was none. The red line is the promised ${percent(target).replace(".0", "")}. The bar through each dot is its 95% simulation error. Saved results from make bench.`;
+  $("evidence-note").textContent = `Share of simulated experiments, at least ${whole(simulations)} per row, that claimed an effect although there was none. The red line is the promised ${percent(target).replace(".0", "")}. The bar through each dot is its 95% simulation error. Saved results from make bench.`;
   $("calibration").replaceChildren(...groups.map(({ title, rows }) => {
     const box = element("div");
     box.append(element("h3", title), ...rows.map(({ label, rate, low, high }) => {
@@ -241,7 +243,7 @@ function drawEffect() {
   const upper = series((i) => a.effect[i] + a.valid[i]), lower = series((i) => a.effect[i] - a.valid[i]);
   plot.area(upper, lower, "valid");
   plot.root.append(svg("line", { x1: LEFT, x2: plot.width - RIGHT, y1: plot.y(0), y2: plot.y(0), class: "zero" }));
-  if (truth !== 0) plot.line([[1, truth], [result.control.length, truth]], "truth");
+  plot.line([[1, truth], [result.control.length, truth]], "truth");
   plot.now();
   plot.line(upper, "valid");
   plot.line(lower, "valid");
@@ -252,6 +254,8 @@ function drawEffect() {
     if (!reached(day)) return;
     const middle = a.effect[day - 1], edge = middle - Math.sign(middle) * half[day - 1];
     plot.dot(day, edge, kind);
+    const below = middle > 0; // write on the side away from the band
+    plot.root.append(svg("text", { x: plot.x(day), y: plot.y(edge) + (below ? 22 : -13), "text-anchor": "middle" }, `day ${day}`));
   };
   flag(a.day_peeking_stops, a.fixed, "fixed");
   flag(a.day_valid_stops, a.valid, "valid");
@@ -301,10 +305,10 @@ const STEPS = [
     text: "Half the users get a new page. The dashed interval is the usual one: it is honest for one look at the end. The blue one is wider, because it must stay honest however often you look. Both start wide and shrink." },
   { set: { scenario: "works", analysis: "plain", day: 15 }, from: 6, look: "run", title: "Stop early, safely",
     text: "On day 15 the blue interval leaves zero. The experiment can stop, 13 days before its planned end. The true effect is 0.6 minutes, which we know only because the users are simulated." },
-  { set: { scenario: "nothing", analysis: "plain", day: 7 }, from: 1, look: "run", title: "A win that is not there",
-    text: "This page changes nothing. Yet on day 7 the usual interval excludes zero. A team that checks every evening would celebrate and ship it. The blue interval says keep running." },
-  { set: { scenario: "nothing", analysis: "plain", day: 28 }, from: 7, look: "run", title: "The win fades",
-    text: "By day 28 it is gone. The usual interval broke its promise because it was read 28 times, not once. The text under the decision says how often this happens." },
+  { set: { scenario: "nothing", analysis: "plain", day: 10 }, from: 1, look: "run", title: "A win that is not there",
+    text: "This page changes nothing. Yet from day 8 the usual interval lies above zero. A team that checks every evening would celebrate and ship it. The blue interval says keep running." },
+  { set: { scenario: "nothing", analysis: "plain", day: 28 }, from: 10, look: "run", title: "The win fades",
+    text: "By day 13 it is gone. The usual interval broke its promise because it was read 28 times, not once. Under \"Not just this run\" you see how often that happens." },
   { set: { scenario: "small", analysis: "cuped", day: 15 }, from: 1, look: "run", title: "Use what you already knew",
     text: "A smaller effect. CUPED subtracts what each user's past behaviour predicts, so less noise is left. It decides on day 15. Switch the analysis to the plain difference: that never decides in this run." },
   { set: { scenario: "leak", analysis: "cuped", day: 28 }, from: 1, look: "run", title: "Refused: the past was not the past",

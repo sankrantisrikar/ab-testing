@@ -30,11 +30,12 @@
   <div id="results">
     <section id="run" class="sheet" aria-label="The experiment so far">
       <h2 id="chart-title"></h2>
+      <p id="verdict-short" aria-hidden="true"></p>
       <div class="legend" aria-hidden="true">
         <span><i class="key valid"></i>Always-valid interval</span>
         <span><i class="key fixed"></i>Ordinary 95% interval</span>
         <span><i class="key effect"></i>Estimate</span>
-        <span><i class="key truth"></i>True effect</span>
+        <span><i class="key truth"></i><b id="truth-key"></b></span>
       </div>
       <div class="plot" id="effect-plot"></div>
       <div class="day">

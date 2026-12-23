@@ -56,7 +56,8 @@ def test_adding_later_days_does_not_change_earlier_ones(runs):
 def test_facts_told_in_the_demo(runs):
     works, nothing, small, leak, lost, clicks = (runs[k] for k in SCENARIOS)
     assert works["analyses"]["plain"]["day_valid_stops"] == 15
-    assert nothing["analyses"]["plain"]["day_peeking_stops"] == 7
+    assert nothing["analyses"]["plain"]["day_peeking_stops"] == 8
+    assert nothing["analyses"]["plain"]["effect"][7] > 0
     assert nothing["analyses"]["plain"]["day_valid_stops"] is None
     assert not nothing["analyses"]["plain"]["fixed_at_the_end"]
     assert small["analyses"]["plain"]["day_valid_stops"] is None and small["analyses"]["cuped"]["day_valid_stops"] == 15

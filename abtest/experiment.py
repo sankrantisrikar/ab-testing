@@ -77,7 +77,7 @@ def _clicks(rng, n, effect):
 SCENARIOS = {
     "works": Scenario("The new page works", "The new page adds 0.6 minutes per user.", 400, 0.6, _viewers, seed=26),
     "nothing": Scenario("The new page does nothing", "Both arms get the same thing. Any \"win\" is a false alarm.",
-                        400, 0.0, _viewers, seed=28),
+                        400, 0.0, _viewers, seed=257),
     "small": Scenario("A smaller effect", "The new page adds 0.4 minutes. Past behaviour predicts much of the noise "
                       "(correlation 0.7).", 400, 0.4, _viewers, seed=8),
     "leak": Scenario("The \"past\" data is not from the past", "The new page adds 0.4 minutes. But the past behaviour "

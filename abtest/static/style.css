@@ -107,7 +107,7 @@ button:disabled, select:disabled { color: var(--soft); background: var(--sunk); 
 
 .plot { position: relative; cursor: ew-resize; touch-action: pan-y; }
 .plot svg { display: block; width: 100%; }
-.plot text { font: 400 12px var(--font); fill: var(--soft); }
+.plot text { font: 400 12px var(--font); fill: var(--soft); paint-order: stroke; stroke: var(--sheet); stroke-width: 3px; }
 .grid { stroke: var(--line); stroke-opacity: .6; }
 .zero { stroke: var(--ink); stroke-width: 1.5; }
 .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }

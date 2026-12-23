@@ -19,8 +19,8 @@ async function get(path) {
   return body;
 }
 
-/** Load the chosen experiment, then show it. With `from`, let the days pass from there. */
-async function load(from) {
+/** Load the chosen experiment, then show it. With `from`, let the days pass from there; `look` is the part to scroll to. */
+async function load(from, look) {
   const request = ++latestRequest;
   stop();
   document.body.dataset.state = "loading";
@@ -33,6 +33,7 @@ async function load(from) {
     if (!(state.analysis in result.analyses)) state.analysis = Object.keys(result.analyses)[0];
     fillAnalyses();
     render();
+    if (look) bringIntoView(look);
     if (from) await play(from, state.day);
     if (request !== latestRequest) return;
     document.body.dataset.state = "ready";
@@ -302,13 +303,13 @@ async function play(from, to) {
 // ---------- guided demo ----------
 const STEPS = [
   { set: { scenario: "works", analysis: "plain", day: 6 }, from: 1, look: "run", title: "Someone will look before the end",
-    text: "Half the users get a new page. The dashed interval is the usual one: it is honest for one look at the end. The blue one is wider, because it must stay honest however often you look. Both start wide and shrink." },
+    text: "Half the users get a new page. The dashed interval is the ordinary one: it is honest for one look at the end. The blue one is wider, because it must stay honest however often you look. Both start wide and shrink." },
   { set: { scenario: "works", analysis: "plain", day: 15 }, from: 6, look: "run", title: "Stop early, safely",
     text: "On day 15 the blue interval leaves zero. The experiment can stop, 13 days before its planned end. The true effect is 0.6 minutes, which we know only because the users are simulated." },
   { set: { scenario: "nothing", analysis: "plain", day: 10 }, from: 1, look: "run", title: "A win that is not there",
-    text: "This page changes nothing. Yet from day 8 the usual interval lies above zero. A team that checks every evening would celebrate and ship it. The blue interval says keep running." },
+    text: "This page changes nothing. Yet from day 8 the ordinary interval lies above zero. A team that checks every evening would celebrate and ship it. The blue interval says keep running." },
   { set: { scenario: "nothing", analysis: "plain", day: 28 }, from: 10, look: "run", title: "The win fades",
-    text: "By day 13 it is gone. The usual interval broke its promise because it was read 28 times, not once. Under \"Not just this run\" you see how often that happens." },
+    text: "By day 13 it is gone. The ordinary interval broke its promise because it was read 28 times, not once. Under \"Not just this run\" you see how often that happens." },
   { set: { scenario: "small", analysis: "cuped", day: 15 }, from: 1, look: "run", title: "Use what you already knew",
     text: "A smaller effect. CUPED subtracts what each user's past behaviour predicts, so less noise is left. It decides on day 15. Switch the analysis to the plain difference: that never decides in this run." },
   { set: { scenario: "leak", analysis: "cuped", day: 28 }, from: 1, look: "run", title: "Refused: the past was not the past",
@@ -316,7 +317,7 @@ const STEPS = [
   { set: { scenario: "lost", analysis: "plain", day: 18 }, from: 1, look: "run", title: "Refused: users are missing",
     text: "The new page loses some light viewers, so the remaining ones look better. Even the blue interval is fooled on day 18. The split alarm rang on day 9. An interval cannot protect you from broken data." },
   { set: { scenario: "nothing", analysis: "plain", day: 28 }, look: "evidence", title: "Do not trust the formulas. Count.",
-    text: "Each row is thousands of experiments where nothing changed. Watching breaks the usual interval and not the always-valid one. But with very skewed spending and only 10% treated, both fail. That is a real limit." },
+    text: "Each row is thousands of experiments where nothing changed. Watching breaks the ordinary interval and not the always-valid one. But with very skewed spending and only 10% treated, both fail. That is a real limit." },
 ];
 let step = 0;
 
@@ -332,11 +333,14 @@ function showStep(index) {
   $("guide-text").textContent = text;
   $("guide-next").textContent = index + 1 < STEPS.length ? "Next" : "Finish";
   $("scenario").value = state.scenario;
-  const top = $(look).getBoundingClientRect().top + scrollY - (REPLAY ? $("replay-notice").offsetHeight : 0) - 8;
-  scrollTo({ top, behavior: calm.matches ? "auto" : "smooth" });
   $("guide-title").focus({ preventScroll: true });
   state.day = last;
-  return load(from);
+  return load(from, look);
+}
+
+function bringIntoView(id) {
+  const top = $(id).getBoundingClientRect().top + scrollY - (REPLAY ? $("replay-notice").offsetHeight : 0) - 8;
+  scrollTo({ top, behavior: calm.matches ? "auto" : "smooth" });
 }
 
 function closeGuide() {

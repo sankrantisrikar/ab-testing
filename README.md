@@ -81,7 +81,7 @@ Every table, the methods and the raw files: [docs/benchmarks.md](docs/benchmarks
 
 ## What was tested
 
-NTESTS automated tests, including these attempts to break it:
+72 automated tests, including these attempts to break it:
 
 | Attempt | Result |
 |---|---|

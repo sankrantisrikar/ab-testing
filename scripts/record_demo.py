@@ -28,7 +28,7 @@ from abtest.server import STATIC, start
 ROOT = Path(__file__).resolve().parent.parent
 MEDIA, REPLAY = ROOT / "docs" / "media", ROOT / "docs" / "demo"
 SIZE = {"width": 1366, "height": 850}
-READ_SECONDS = [9, 7, 9, 8, 10, 9, 10, 11]  # time to read each step before the next click
+READ_SECONDS = [8, 6, 8, 7, 9, 8, 9, 9]  # time to read each step before the next click
 
 
 def git(*args: str) -> str:

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-mode" content="replay">
+<title>A/B Testing</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="loading">
+<div class="replay-notice" id="replay-notice">Recorded replay: saved results.</div>
+<header>
+  <div>
+    <h1>A/B Testing</h1>
+    <p>Watch a simulated experiment every evening. When is it safe to stop?</p>
+  </div>
+  <button id="guide-start" class="primary" type="button">Guided demo</button>
+</header>
+
+<main>
+  <form id="controls" aria-label="Experiment">
+    <label>Experiment <select id="scenario"></select></label>
+    <label>Analysis <select id="analysis"></select></label>
+    <button id="redraw" type="button">Draw new users</button>
+  </form>
+  <p id="lesson"></p>
+  <p id="problem" role="alert" hidden></p>
+
+  <div id="results">
+    <section id="run" class="sheet" aria-label="The experiment so far">
+      <h2 id="chart-title"></h2>
+      <p id="verdict-short" aria-hidden="true"></p>
+      <div class="legend" aria-hidden="true">
+        <span><i class="key valid"></i>Always-valid interval</span>
+        <span><i class="key fixed"></i>Ordinary 95% interval</span>
+        <span><i class="key effect"></i>Estimate</span>
+        <span><i class="key truth"></i><b id="truth-key"></b></span>
+      </div>
+      <div class="plot" id="effect-plot"></div>
+      <div class="day">
+        <label for="day">Evening of day <output id="day-text" for="day"></output></label>
+        <input id="day" type="range" min="1" max="28" value="28">
+        <button id="play" type="button">Play</button>
+      </div>
+      <h2>Are users going missing?</h2>
+      <p class="note">Evidence that the split is not the planned 50/50. The alarm rings at 1,000 to 1.</p>
+      <div class="plot" id="split-plot"></div>
+    </section>
+
+    <section id="answer" class="sheet" aria-label="Decision">
+      <h2>Decision this evening</h2>
+      <p id="verdict" aria-live="polite"></p>
+      <p id="reason"></p>
+      <dl id="facts"></dl>
+      <h2>What happened so far</h2>
+      <ol id="log"></ol>
+      <h2>Not just this run</h2>
+      <p id="repeats"></p>
+    </section>
+
+    <section id="evidence" class="sheet">
+      <h2>How often is each method wrong when nothing changed?</h2>
+      <p class="note" id="evidence-note"></p>
+      <div id="calibration"></div>
+    </section>
+
+    <details class="sheet" id="numbers">
+      <summary>Show every day as a table</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Daily numbers, scrolls sideways"><table id="table"></table></div>
+      <p class="note swipe">Swipe the table sideways for more columns.</p>
+    </details>
+  </div>
+</main>
+
+<aside id="guide" aria-label="Guided demo" hidden>
+  <p id="guide-count"></p>
+  <h2 id="guide-title" tabindex="-1"></h2>
+  <p id="guide-text"></p>
+  <div class="buttons">
+    <button id="guide-next" class="primary" type="button"></button>
+    <button id="guide-close" type="button">Close</button>
+  </div>
+</aside>
+<footer>All users are simulated, so the true effect is known. This is not data from a real product.</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+ "clean_copy_passes": true,
+ "caught": {
+  "exposure and arm share one salt": true,
+  "assignment ignores the experiment": true,
+  "variance divided by n, not n - 1": true,
+  "arms swapped in the variance": true,
+  "CUPED variance forgets the slope": true,
+  "CUPED slope from one arm": true,
+  "CUPED corrects in the wrong direction": true,
+  "ratio ignores the link between clicks and sessions": true,
+  "one user counts as enough": true,
+  "one-sided limit in a two-sided interval": true,
+  "always-valid boundary without its square root term": true,
+  "always-valid p-value can rise again": true,
+  "sample size ignores the split": true,
+  "split prior not centred on the plan": true,
+  "split alarm switches itself off": true,
+  "a decision is forgotten the next day": true,
+  "decides before the first look": true,
+  "covariate alarm never fires": true
+ }
+}

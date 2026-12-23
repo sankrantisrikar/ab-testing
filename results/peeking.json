@@ -1,0 +1,765 @@
+{
+ "about": {
+  "date": "2026-12-23T22:41:32+00:00",
+  "commit": "e4d9160",
+  "machine": "Apple M4, 10 cores, Darwin 27.0.0",
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "seed": 2026,
+  "workers": 3,
+  "seconds": 77,
+  "load_average_before_and_after": [
+   3.7,
+   4.2
+  ]
+ },
+ "settings": {
+  "alpha": 0.05,
+  "simulations": 10000,
+  "simulations_number_of_looks": 40000,
+  "planned_users": 10000,
+  "horizon": 20000,
+  "look_every": 100,
+  "cost_metric": "minutes",
+  "cost_planned_lift": 0.03
+ },
+ "number_of_looks": [
+  {
+   "looks": 1,
+   "fixed": {
+    "hits": 1965,
+    "simulations": 40000,
+    "rate": 0.049125,
+    "low": 0.04705,
+    "high": 0.051287
+   },
+   "fixed_exact": 0.05,
+   "always_valid": {
+    "hits": 100,
+    "simulations": 40000,
+    "rate": 0.0025,
+    "low": 0.0020561,
+    "high": 0.0030395,
+    "at_most": 0.05,
+    "holds": true
+   }
+  },
+  {
+   "looks": 2,
+   "fixed": {
+    "hits": 3234,
+    "simulations": 40000,
+    "rate": 0.08085,
+    "low": 0.078219,
+    "high": 0.083562
+   },
+   "fixed_exact": 0.083118,
+   "always_valid": {
+    "hits": 161,
+    "simulations": 40000,
+    "rate": 0.004025,
+    "low": 0.0034504,
+    "high": 0.0046949,
+    "at_most": 0.05,
+    "holds": true
+   }
+  },
+  {
+   "looks": 5,
+   "fixed": {
+    "hits": 5598,
+    "simulations": 40000,
+    "rate": 0.13995,
+    "low": 0.13658,
+    "high": 0.14338
+   },
+   "fixed_exact": 0.14169,
+   "always_valid": {
+    "hits": 266,
+    "simulations": 40000,
+    "rate": 0.00665,
+    "low": 0.0058995,
+    "high": 0.0074952,
+    "at_most": 0.05,
+    "holds": true
+   }
+  },
+  {
+   "looks": 10,
+   "fixed": {
+    "hits": 7664,
+    "simulations": 40000,
+    "rate": 0.1916,
+    "low": 0.18777,
+    "high": 0.19549
+   },
+   "fixed_exact": 0.19336,
+   "always_valid": {
+    "hits": 341,
+    "simulations": 40000,
+    "rate": 0.008525,
+    "low": 0.00767,
+    "high": 0.0094743,
+    "at_most": 0.05,
+    "holds": true
+   }
+  },
+  {
+   "looks": 20,
+   "fixed": {
+    "hits": 9870,
+    "simulations": 40000,
+    "rate": 0.24675,
+    "low": 0.24255,
+    "high": 0.251
+   },
+   "fixed_exact": 0.24791,
+   "always_valid": {
+    "hits": 436,
+    "simulations": 40000,
+    "rate": 0.0109,
+    "low": 0.0099284,
+    "high": 0.011966,
+    "at_most": 0.05,
+    "holds": true
+   }
+  },
+  {
+   "looks": 50,
+   "fixed": {
+    "hits": 12800,
+    "simulations": 40000,
+    "rate": 0.32,
+    "low": 0.31545,
+    "high": 0.32459
+   },
+   "fixed_exact": 0.32045,
+   "always_valid": {
+    "hits": 530,
+    "simulations": 40000,
+    "rate": 0.01325,
+    "low": 0.012175,
+    "high": 0.014418,
+    "at_most": 0.05,
+    "holds": true
+   }
+  },
+  {
+   "looks": 100,
+   "fixed": {
+    "hits": 14903,
+    "simulations": 40000,
+    "rate": 0.37257,
+    "low": 0.36785,
+    "high": 0.37733
+   },
+   "fixed_exact": 0.37362,
+   "always_valid": {
+    "hits": 589,
+    "simulations": 40000,
+    "rate": 0.014725,
+    "low": 0.01359,
+    "high": 0.015953,
+    "at_most": 0.05,
+    "holds": true
+   }
+  }
+ ],
+ "always_valid_error": [
+  {
+   "metric": "minutes",
+   "treatment_share": 0.5,
+   "fixed_from_500": {
+    "hits": 3705,
+    "simulations": 10000,
+    "rate": 0.3705,
+    "low": 0.36109,
+    "high": 0.38001
+   },
+   "from_100": {
+    "hits": 193,
+    "simulations": 10000,
+    "rate": 0.0193,
+    "low": 0.016782,
+    "high": 0.022187,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_500": {
+    "hits": 193,
+    "simulations": 10000,
+    "rate": 0.0193,
+    "low": 0.016782,
+    "high": 0.022187,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_2000": {
+    "hits": 187,
+    "simulations": 10000,
+    "rate": 0.0187,
+    "low": 0.016224,
+    "high": 0.021546,
+    "at_most": 0.05,
+    "holds": true
+   }
+  },
+  {
+   "metric": "minutes",
+   "treatment_share": 0.1,
+   "fixed_from_500": {
+    "hits": 3684,
+    "simulations": 10000,
+    "rate": 0.3684,
+    "low": 0.359,
+    "high": 0.3779
+   },
+   "from_100": {
+    "hits": 205,
+    "simulations": 10000,
+    "rate": 0.0205,
+    "low": 0.017901,
+    "high": 0.023467,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_500": {
+    "hits": 204,
+    "simulations": 10000,
+    "rate": 0.0204,
+    "low": 0.017808,
+    "high": 0.02336,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_2000": {
+    "hits": 198,
+    "simulations": 10000,
+    "rate": 0.0198,
+    "low": 0.017248,
+    "high": 0.022721,
+    "at_most": 0.05,
+    "holds": true
+   }
+  },
+  {
+   "metric": "purchase",
+   "treatment_share": 0.5,
+   "fixed_from_500": {
+    "hits": 3621,
+    "simulations": 10000,
+    "rate": 0.3621,
+    "low": 0.35273,
+    "high": 0.37157
+   },
+   "from_100": {
+    "hits": 232,
+    "simulations": 10000,
+    "rate": 0.0232,
+    "low": 0.020427,
+    "high": 0.026339,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_500": {
+    "hits": 232,
+    "simulations": 10000,
+    "rate": 0.0232,
+    "low": 0.020427,
+    "high": 0.026339,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_2000": {
+    "hits": 220,
+    "simulations": 10000,
+    "rate": 0.022,
+    "low": 0.019303,
+    "high": 0.025064,
+    "at_most": 0.05,
+    "holds": true
+   }
+  },
+  {
+   "metric": "purchase",
+   "treatment_share": 0.1,
+   "fixed_from_500": {
+    "hits": 3973,
+    "simulations": 10000,
+    "rate": 0.3973,
+    "low": 0.38775,
+    "high": 0.40693
+   },
+   "from_100": {
+    "hits": 634,
+    "simulations": 10000,
+    "rate": 0.0634,
+    "low": 0.05879,
+    "high": 0.068346,
+    "at_most": 0.05,
+    "holds": false
+   },
+   "from_500": {
+    "hits": 417,
+    "simulations": 10000,
+    "rate": 0.0417,
+    "low": 0.037955,
+    "high": 0.045797,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_2000": {
+    "hits": 262,
+    "simulations": 10000,
+    "rate": 0.0262,
+    "low": 0.023247,
+    "high": 0.029517,
+    "at_most": 0.05,
+    "holds": true
+   }
+  },
+  {
+   "metric": "basket",
+   "treatment_share": 0.5,
+   "fixed_from_500": {
+    "hits": 3647,
+    "simulations": 10000,
+    "rate": 0.3647,
+    "low": 0.35532,
+    "high": 0.37418
+   },
+   "from_100": {
+    "hits": 207,
+    "simulations": 10000,
+    "rate": 0.0207,
+    "low": 0.018088,
+    "high": 0.02368,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_500": {
+    "hits": 207,
+    "simulations": 10000,
+    "rate": 0.0207,
+    "low": 0.018088,
+    "high": 0.02368,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_2000": {
+    "hits": 202,
+    "simulations": 10000,
+    "rate": 0.0202,
+    "low": 0.017621,
+    "high": 0.023147,
+    "at_most": 0.05,
+    "holds": true
+   }
+  },
+  {
+   "metric": "basket",
+   "treatment_share": 0.1,
+   "fixed_from_500": {
+    "hits": 4113,
+    "simulations": 10000,
+    "rate": 0.4113,
+    "low": 0.40169,
+    "high": 0.42098
+   },
+   "from_100": {
+    "hits": 527,
+    "simulations": 10000,
+    "rate": 0.0527,
+    "low": 0.04849,
+    "high": 0.057254,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_500": {
+    "hits": 520,
+    "simulations": 10000,
+    "rate": 0.052,
+    "low": 0.047818,
+    "high": 0.056526,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_2000": {
+    "hits": 420,
+    "simulations": 10000,
+    "rate": 0.042,
+    "low": 0.038241,
+    "high": 0.046111,
+    "at_most": 0.05,
+    "holds": true
+   }
+  },
+  {
+   "metric": "spend",
+   "treatment_share": 0.5,
+   "fixed_from_500": {
+    "hits": 3528,
+    "simulations": 10000,
+    "rate": 0.3528,
+    "low": 0.34349,
+    "high": 0.36222
+   },
+   "from_100": {
+    "hits": 140,
+    "simulations": 10000,
+    "rate": 0.014,
+    "low": 0.011877,
+    "high": 0.016497,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_500": {
+    "hits": 140,
+    "simulations": 10000,
+    "rate": 0.014,
+    "low": 0.011877,
+    "high": 0.016497,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_2000": {
+    "hits": 139,
+    "simulations": 10000,
+    "rate": 0.0139,
+    "low": 0.011785,
+    "high": 0.016388,
+    "at_most": 0.05,
+    "holds": true
+   }
+  },
+  {
+   "metric": "spend",
+   "treatment_share": 0.1,
+   "fixed_from_500": {
+    "hits": 5551,
+    "simulations": 10000,
+    "rate": 0.5551,
+    "low": 0.54534,
+    "high": 0.56482
+   },
+   "from_100": {
+    "hits": 1784,
+    "simulations": 10000,
+    "rate": 0.1784,
+    "low": 0.17102,
+    "high": 0.18603,
+    "at_most": 0.05,
+    "holds": false
+   },
+   "from_500": {
+    "hits": 1784,
+    "simulations": 10000,
+    "rate": 0.1784,
+    "low": 0.17102,
+    "high": 0.18603,
+    "at_most": 0.05,
+    "holds": false
+   },
+   "from_2000": {
+    "hits": 1283,
+    "simulations": 10000,
+    "rate": 0.1283,
+    "low": 0.12189,
+    "high": 0.135,
+    "at_most": 0.05,
+    "holds": false
+   }
+  },
+  {
+   "metric": "cuped",
+   "treatment_share": 0.5,
+   "fixed_from_500": {
+    "hits": 3673,
+    "simulations": 10000,
+    "rate": 0.3673,
+    "low": 0.3579,
+    "high": 0.3768
+   },
+   "from_100": {
+    "hits": 190,
+    "simulations": 10000,
+    "rate": 0.019,
+    "low": 0.016503,
+    "high": 0.021866,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_500": {
+    "hits": 190,
+    "simulations": 10000,
+    "rate": 0.019,
+    "low": 0.016503,
+    "high": 0.021866,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_2000": {
+    "hits": 180,
+    "simulations": 10000,
+    "rate": 0.018,
+    "low": 0.015573,
+    "high": 0.020797,
+    "at_most": 0.05,
+    "holds": true
+   }
+  },
+  {
+   "metric": "cuped",
+   "treatment_share": 0.1,
+   "fixed_from_500": {
+    "hits": 3777,
+    "simulations": 10000,
+    "rate": 0.3777,
+    "low": 0.36825,
+    "high": 0.38725
+   },
+   "from_100": {
+    "hits": 264,
+    "simulations": 10000,
+    "rate": 0.0264,
+    "low": 0.023435,
+    "high": 0.029729,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_500": {
+    "hits": 264,
+    "simulations": 10000,
+    "rate": 0.0264,
+    "low": 0.023435,
+    "high": 0.029729,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_2000": {
+    "hits": 254,
+    "simulations": 10000,
+    "rate": 0.0254,
+    "low": 0.022494,
+    "high": 0.028671,
+    "at_most": 0.05,
+    "holds": true
+   }
+  },
+  {
+   "metric": "ratio",
+   "treatment_share": 0.5,
+   "fixed_from_500": {
+    "hits": 3784,
+    "simulations": 10000,
+    "rate": 0.3784,
+    "low": 0.36894,
+    "high": 0.38795
+   },
+   "from_100": {
+    "hits": 231,
+    "simulations": 10000,
+    "rate": 0.0231,
+    "low": 0.020334,
+    "high": 0.026233,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_500": {
+    "hits": 231,
+    "simulations": 10000,
+    "rate": 0.0231,
+    "low": 0.020334,
+    "high": 0.026233,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_2000": {
+    "hits": 223,
+    "simulations": 10000,
+    "rate": 0.0223,
+    "low": 0.019584,
+    "high": 0.025383,
+    "at_most": 0.05,
+    "holds": true
+   }
+  },
+  {
+   "metric": "ratio",
+   "treatment_share": 0.1,
+   "fixed_from_500": {
+    "hits": 4085,
+    "simulations": 10000,
+    "rate": 0.4085,
+    "low": 0.3989,
+    "high": 0.41817
+   },
+   "from_100": {
+    "hits": 444,
+    "simulations": 10000,
+    "rate": 0.0444,
+    "low": 0.040535,
+    "high": 0.048615,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_500": {
+    "hits": 381,
+    "simulations": 10000,
+    "rate": 0.0381,
+    "low": 0.034522,
+    "high": 0.042033,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "from_2000": {
+    "hits": 289,
+    "simulations": 10000,
+    "rate": 0.0289,
+    "low": 0.025793,
+    "high": 0.032369,
+    "at_most": 0.05,
+    "holds": true
+   }
+  }
+ ],
+ "cost": [
+  {
+   "true_effect_over_planned": 0.0,
+   "true_effect": 0.0,
+   "users_planned": 2500,
+   "fixed_power": {
+    "hits": 511,
+    "simulations": 10000,
+    "rate": 0.0511,
+    "low": 0.046954,
+    "high": 0.055591
+   },
+   "always_valid_power_same_users": {
+    "hits": 141,
+    "simulations": 10000,
+    "rate": 0.0141,
+    "low": 0.011969,
+    "high": 0.016605
+   },
+   "always_valid_users_for_80_percent": null
+  },
+  {
+   "true_effect_over_planned": 0.5,
+   "true_effect": 0.45,
+   "users_planned": 2500,
+   "fixed_power": {
+    "hits": 2878,
+    "simulations": 10000,
+    "rate": 0.2878,
+    "low": 0.27901,
+    "high": 0.29675
+   },
+   "always_valid_power_same_users": {
+    "hits": 977,
+    "simulations": 10000,
+    "rate": 0.0977,
+    "low": 0.092034,
+    "high": 0.10367
+   },
+   "always_valid_users_for_80_percent": null
+  },
+  {
+   "true_effect_over_planned": 1.0,
+   "true_effect": 0.9,
+   "users_planned": 2500,
+   "fixed_power": {
+    "hits": 8042,
+    "simulations": 10000,
+    "rate": 0.8042,
+    "low": 0.79631,
+    "high": 0.81186
+   },
+   "always_valid_power_same_users": {
+    "hits": 5090,
+    "simulations": 10000,
+    "rate": 0.509,
+    "low": 0.4992,
+    "high": 0.51879
+   },
+   "always_valid_users_for_80_percent": 4200.0,
+   "average_users_when_capped_there": 2551.0,
+   "median_users": 2500.0,
+   "effect_at_stop_over_truth": 1.3906,
+   "covered_at_stop": {
+    "hits": 8002,
+    "simulations": 8003,
+    "rate": 0.99988,
+    "low": 0.99929,
+    "high": 0.99998,
+    "at_least": 0.95,
+    "holds": true
+   }
+  },
+  {
+   "true_effect_over_planned": 1.5,
+   "true_effect": 1.35,
+   "users_planned": 2500,
+   "fixed_power": {
+    "hits": 9881,
+    "simulations": 10000,
+    "rate": 0.9881,
+    "low": 0.98578,
+    "high": 0.99005
+   },
+   "always_valid_power_same_users": {
+    "hits": 9172,
+    "simulations": 10000,
+    "rate": 0.9172,
+    "low": 0.91164,
+    "high": 0.92244
+   },
+   "always_valid_users_for_80_percent": 1900.0,
+   "average_users_when_capped_there": 1225.4,
+   "median_users": 1200.0,
+   "effect_at_stop_over_truth": 1.3161,
+   "covered_at_stop": {
+    "hits": 8006,
+    "simulations": 8006,
+    "rate": 1.0,
+    "low": 0.99952,
+    "high": 1.0,
+    "at_least": 0.95,
+    "holds": true
+   }
+  },
+  {
+   "true_effect_over_planned": 2.0,
+   "true_effect": 1.8,
+   "users_planned": 2500,
+   "fixed_power": {
+    "hits": 9999,
+    "simulations": 10000,
+    "rate": 0.9999,
+    "low": 0.99943,
+    "high": 0.99998
+   },
+   "always_valid_power_same_users": {
+    "hits": 9978,
+    "simulations": 10000,
+    "rate": 0.9978,
+    "low": 0.99667,
+    "high": 0.99855
+   },
+   "always_valid_users_for_80_percent": 1150.0,
+   "average_users_when_capped_there": 766.33,
+   "median_users": 750.0,
+   "effect_at_stop_over_truth": 1.2664,
+   "covered_at_stop": {
+    "hits": 8140,
+    "simulations": 8140,
+    "rate": 1.0,
+    "low": 0.99953,
+    "high": 1.0,
+    "at_least": 0.95,
+    "holds": true
+   }
+  }
+ ]
+}

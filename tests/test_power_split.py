@@ -58,6 +58,13 @@ def test_split_alarm_stays_on_and_catches_lost_users():
     assert late.tolist() == [False, True, True]
 
 
+def test_split_alarm_works_for_an_uneven_plan():
+    """10% planned, 8% seen. An alternative centred on 50% would look in the wrong place and miss this."""
+    days = np.arange(1, 29)
+    assert not split_is_broken(900 * days, 100 * days, 0.1).any()
+    assert split_is_broken(900 * days, 80 * days, 0.1)[-1]
+
+
 def test_split_alarm_rarely_fires_on_a_right_split():
     rng = np.random.default_rng(5)
     treated = rng.binomial(1000, 0.5, (20_000, 28))

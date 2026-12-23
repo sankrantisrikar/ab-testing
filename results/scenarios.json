@@ -1,0 +1,605 @@
+{
+ "about": {
+  "date": "2026-12-23T22:42:02+00:00",
+  "commit": "e4d9160",
+  "machine": "Apple M4, 10 cores, Darwin 27.0.0",
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "seed": 2026,
+  "workers": 3,
+  "seconds": 3,
+  "load_average_before_and_after": [
+   4.1,
+   4.4
+  ]
+ },
+ "settings": {
+  "runs": 2000,
+  "days": 28
+ },
+ "scenarios": {
+  "works": {
+   "split_alarm": {
+    "hits": 1,
+    "simulations": 2000,
+    "rate": 0.0005,
+    "low": 8.8268e-05,
+    "high": 0.0028269
+   },
+   "split_day": null,
+   "covariate_alarm": {
+    "hits": 0,
+    "simulations": 2000,
+    "rate": 0.0,
+    "low": 1.0821e-19,
+    "high": 0.001917
+   },
+   "analyses": {
+    "plain": {
+     "peeking_stops": {
+      "hits": 1978,
+      "simulations": 2000,
+      "rate": 0.989,
+      "low": 0.9834,
+      "high": 0.99272
+     },
+     "peeking_day": 6.0,
+     "one_look_at_the_end": {
+      "hits": 1958,
+      "simulations": 2000,
+      "rate": 0.979,
+      "low": 0.97174,
+      "high": 0.98443
+     },
+     "valid_stops": {
+      "hits": 1742,
+      "simulations": 2000,
+      "rate": 0.871,
+      "low": 0.8556,
+      "high": 0.88498
+     },
+     "valid_day": 15.0,
+     "valid_says_better": {
+      "hits": 1742,
+      "simulations": 2000,
+      "rate": 0.871,
+      "low": 0.8556,
+      "high": 0.88498
+     },
+     "valid_says_worse": {
+      "hits": 0,
+      "simulations": 2000,
+      "rate": 0.0,
+      "low": 1.0821e-19,
+      "high": 0.001917
+     }
+    },
+    "cuped": {
+     "peeking_stops": {
+      "hits": 2000,
+      "simulations": 2000,
+      "rate": 1.0,
+      "low": 0.99808,
+      "high": 1.0
+     },
+     "peeking_day": 4.0,
+     "one_look_at_the_end": {
+      "hits": 2000,
+      "simulations": 2000,
+      "rate": 1.0,
+      "low": 0.99808,
+      "high": 1.0
+     },
+     "valid_stops": {
+      "hits": 1991,
+      "simulations": 2000,
+      "rate": 0.9955,
+      "low": 0.99147,
+      "high": 0.99763
+     },
+     "valid_day": 9.0,
+     "valid_says_better": {
+      "hits": 1991,
+      "simulations": 2000,
+      "rate": 0.9955,
+      "low": 0.99147,
+      "high": 0.99763
+     },
+     "valid_says_worse": {
+      "hits": 0,
+      "simulations": 2000,
+      "rate": 0.0,
+      "low": 1.0821e-19,
+      "high": 0.001917
+     }
+    }
+   }
+  },
+  "nothing": {
+   "split_alarm": {
+    "hits": 0,
+    "simulations": 2000,
+    "rate": 0.0,
+    "low": 1.0821e-19,
+    "high": 0.001917
+   },
+   "split_day": null,
+   "covariate_alarm": {
+    "hits": 0,
+    "simulations": 2000,
+    "rate": 0.0,
+    "low": 1.0821e-19,
+    "high": 0.001917
+   },
+   "analyses": {
+    "plain": {
+     "peeking_stops": {
+      "hits": 502,
+      "simulations": 2000,
+      "rate": 0.251,
+      "low": 0.23249,
+      "high": 0.27047
+     },
+     "peeking_day": null,
+     "one_look_at_the_end": {
+      "hits": 97,
+      "simulations": 2000,
+      "rate": 0.0485,
+      "low": 0.03992,
+      "high": 0.058811
+     },
+     "valid_stops": {
+      "hits": 28,
+      "simulations": 2000,
+      "rate": 0.014,
+      "low": 0.0097038,
+      "high": 0.02016
+     },
+     "valid_day": null,
+     "valid_says_better": {
+      "hits": 14,
+      "simulations": 2000,
+      "rate": 0.007,
+      "low": 0.0041743,
+      "high": 0.011716
+     },
+     "valid_says_worse": {
+      "hits": 14,
+      "simulations": 2000,
+      "rate": 0.007,
+      "low": 0.0041743,
+      "high": 0.011716
+     }
+    },
+    "cuped": {
+     "peeking_stops": {
+      "hits": 513,
+      "simulations": 2000,
+      "rate": 0.2565,
+      "low": 0.23784,
+      "high": 0.27609
+     },
+     "peeking_day": null,
+     "one_look_at_the_end": {
+      "hits": 108,
+      "simulations": 2000,
+      "rate": 0.054,
+      "low": 0.044922,
+      "high": 0.064788
+     },
+     "valid_stops": {
+      "hits": 23,
+      "simulations": 2000,
+      "rate": 0.0115,
+      "low": 0.0076752,
+      "high": 0.017198
+     },
+     "valid_day": null,
+     "valid_says_better": {
+      "hits": 15,
+      "simulations": 2000,
+      "rate": 0.0075,
+      "low": 0.0045504,
+      "high": 0.012338
+     },
+     "valid_says_worse": {
+      "hits": 8,
+      "simulations": 2000,
+      "rate": 0.004,
+      "low": 0.0020282,
+      "high": 0.0078735
+     }
+    }
+   }
+  },
+  "small": {
+   "split_alarm": {
+    "hits": 0,
+    "simulations": 2000,
+    "rate": 0.0,
+    "low": 1.0821e-19,
+    "high": 0.001917
+   },
+   "split_day": null,
+   "covariate_alarm": {
+    "hits": 0,
+    "simulations": 2000,
+    "rate": 0.0,
+    "low": 1.0821e-19,
+    "high": 0.001917
+   },
+   "analyses": {
+    "plain": {
+     "peeking_stops": {
+      "hits": 1754,
+      "simulations": 2000,
+      "rate": 0.877,
+      "low": 0.86188,
+      "high": 0.89068
+     },
+     "peeking_day": 10.0,
+     "one_look_at_the_end": {
+      "hits": 1542,
+      "simulations": 2000,
+      "rate": 0.771,
+      "low": 0.75208,
+      "high": 0.78889
+     },
+     "valid_stops": {
+      "hits": 919,
+      "simulations": 2000,
+      "rate": 0.4595,
+      "low": 0.43776,
+      "high": 0.4814
+     },
+     "valid_day": null,
+     "valid_says_better": {
+      "hits": 919,
+      "simulations": 2000,
+      "rate": 0.4595,
+      "low": 0.43776,
+      "high": 0.4814
+     },
+     "valid_says_worse": {
+      "hits": 0,
+      "simulations": 2000,
+      "rate": 0.0,
+      "low": 1.0821e-19,
+      "high": 0.001917
+     }
+    },
+    "cuped": {
+     "peeking_stops": {
+      "hits": 1970,
+      "simulations": 2000,
+      "rate": 0.985,
+      "low": 0.97867,
+      "high": 0.98947
+     },
+     "peeking_day": 6.0,
+     "one_look_at_the_end": {
+      "hits": 1934,
+      "simulations": 2000,
+      "rate": 0.967,
+      "low": 0.95823,
+      "high": 0.97398
+     },
+     "valid_stops": {
+      "hits": 1650,
+      "simulations": 2000,
+      "rate": 0.825,
+      "low": 0.80773,
+      "high": 0.84103
+     },
+     "valid_day": 17.0,
+     "valid_says_better": {
+      "hits": 1650,
+      "simulations": 2000,
+      "rate": 0.825,
+      "low": 0.80773,
+      "high": 0.84103
+     },
+     "valid_says_worse": {
+      "hits": 0,
+      "simulations": 2000,
+      "rate": 0.0,
+      "low": 1.0821e-19,
+      "high": 0.001917
+     }
+    }
+   }
+  },
+  "leak": {
+   "split_alarm": {
+    "hits": 0,
+    "simulations": 2000,
+    "rate": 0.0,
+    "low": 1.0821e-19,
+    "high": 0.001917
+   },
+   "split_day": null,
+   "covariate_alarm": {
+    "hits": 2000,
+    "simulations": 2000,
+    "rate": 1.0,
+    "low": 0.99808,
+    "high": 1.0
+   },
+   "analyses": {
+    "plain": {
+     "peeking_stops": {
+      "hits": 1717,
+      "simulations": 2000,
+      "rate": 0.8585,
+      "low": 0.84254,
+      "high": 0.87309
+     },
+     "peeking_day": 11.0,
+     "one_look_at_the_end": {
+      "hits": 1511,
+      "simulations": 2000,
+      "rate": 0.7555,
+      "low": 0.73619,
+      "high": 0.77383
+     },
+     "valid_stops": {
+      "hits": 886,
+      "simulations": 2000,
+      "rate": 0.443,
+      "low": 0.42136,
+      "high": 0.46486
+     },
+     "valid_day": null,
+     "valid_says_better": {
+      "hits": 886,
+      "simulations": 2000,
+      "rate": 0.443,
+      "low": 0.42136,
+      "high": 0.46486
+     },
+     "valid_says_worse": {
+      "hits": 0,
+      "simulations": 2000,
+      "rate": 0.0,
+      "low": 1.0821e-19,
+      "high": 0.001917
+     }
+    },
+    "cuped": {
+     "peeking_stops": {
+      "hits": 2000,
+      "simulations": 2000,
+      "rate": 1.0,
+      "low": 0.99808,
+      "high": 1.0
+     },
+     "peeking_day": 2.0,
+     "one_look_at_the_end": {
+      "hits": 2000,
+      "simulations": 2000,
+      "rate": 1.0,
+      "low": 0.99808,
+      "high": 1.0
+     },
+     "valid_stops": {
+      "hits": 2000,
+      "simulations": 2000,
+      "rate": 1.0,
+      "low": 0.99808,
+      "high": 1.0
+     },
+     "valid_day": 2.0,
+     "valid_says_better": {
+      "hits": 0,
+      "simulations": 2000,
+      "rate": 0.0,
+      "low": 1.0821e-19,
+      "high": 0.001917
+     },
+     "valid_says_worse": {
+      "hits": 2000,
+      "simulations": 2000,
+      "rate": 1.0,
+      "low": 0.99808,
+      "high": 1.0
+     }
+    }
+   }
+  },
+  "lost": {
+   "split_alarm": {
+    "hits": 1995,
+    "simulations": 2000,
+    "rate": 0.9975,
+    "low": 0.99416,
+    "high": 0.99893
+   },
+   "split_day": 11.0,
+   "covariate_alarm": {
+    "hits": 1938,
+    "simulations": 2000,
+    "rate": 0.969,
+    "low": 0.96046,
+    "high": 0.97574
+   },
+   "analyses": {
+    "plain": {
+     "peeking_stops": {
+      "hits": 1987,
+      "simulations": 2000,
+      "rate": 0.9935,
+      "low": 0.98891,
+      "high": 0.9962
+     },
+     "peeking_day": 5.0,
+     "one_look_at_the_end": {
+      "hits": 1970,
+      "simulations": 2000,
+      "rate": 0.985,
+      "low": 0.97867,
+      "high": 0.98947
+     },
+     "valid_stops": {
+      "hits": 1819,
+      "simulations": 2000,
+      "rate": 0.9095,
+      "low": 0.89613,
+      "high": 0.9213
+     },
+     "valid_day": 14.0,
+     "valid_says_better": {
+      "hits": 1819,
+      "simulations": 2000,
+      "rate": 0.9095,
+      "low": 0.89613,
+      "high": 0.9213
+     },
+     "valid_says_worse": {
+      "hits": 0,
+      "simulations": 2000,
+      "rate": 0.0,
+      "low": 1.0821e-19,
+      "high": 0.001917
+     }
+    },
+    "cuped": {
+     "peeking_stops": {
+      "hits": 568,
+      "simulations": 2000,
+      "rate": 0.284,
+      "low": 0.26467,
+      "high": 0.30416
+     },
+     "peeking_day": null,
+     "one_look_at_the_end": {
+      "hits": 113,
+      "simulations": 2000,
+      "rate": 0.0565,
+      "low": 0.047205,
+      "high": 0.067495
+     },
+     "valid_stops": {
+      "hits": 28,
+      "simulations": 2000,
+      "rate": 0.014,
+      "low": 0.0097038,
+      "high": 0.02016
+     },
+     "valid_day": null,
+     "valid_says_better": {
+      "hits": 20,
+      "simulations": 2000,
+      "rate": 0.01,
+      "low": 0.0064828,
+      "high": 0.015396
+     },
+     "valid_says_worse": {
+      "hits": 8,
+      "simulations": 2000,
+      "rate": 0.004,
+      "low": 0.0020282,
+      "high": 0.0078735
+     }
+    }
+   }
+  },
+  "clicks": {
+   "split_alarm": {
+    "hits": 0,
+    "simulations": 2000,
+    "rate": 0.0,
+    "low": 1.0821e-19,
+    "high": 0.001917
+   },
+   "split_day": null,
+   "covariate_alarm": {
+    "hits": 0,
+    "simulations": 2000,
+    "rate": 0.0,
+    "low": 1.0821e-19,
+    "high": 0.001917
+   },
+   "analyses": {
+    "ratio": {
+     "peeking_stops": {
+      "hits": 412,
+      "simulations": 2000,
+      "rate": 0.206,
+      "low": 0.18885,
+      "high": 0.22428
+     },
+     "peeking_day": null,
+     "one_look_at_the_end": {
+      "hits": 106,
+      "simulations": 2000,
+      "rate": 0.053,
+      "low": 0.04401,
+      "high": 0.063703
+     },
+     "valid_stops": {
+      "hits": 33,
+      "simulations": 2000,
+      "rate": 0.0165,
+      "low": 0.011773,
+      "high": 0.023081
+     },
+     "valid_day": null,
+     "valid_says_better": {
+      "hits": 18,
+      "simulations": 2000,
+      "rate": 0.009,
+      "low": 0.0057005,
+      "high": 0.014182
+     },
+     "valid_says_worse": {
+      "hits": 15,
+      "simulations": 2000,
+      "rate": 0.0075,
+      "low": 0.0045504,
+      "high": 0.012338
+     }
+    },
+    "naive": {
+     "peeking_stops": {
+      "hits": 966,
+      "simulations": 2000,
+      "rate": 0.483,
+      "low": 0.46115,
+      "high": 0.50491
+     },
+     "peeking_day": null,
+     "one_look_at_the_end": {
+      "hits": 294,
+      "simulations": 2000,
+      "rate": 0.147,
+      "low": 0.13216,
+      "high": 0.1632
+     },
+     "valid_stops": {
+      "hits": 197,
+      "simulations": 2000,
+      "rate": 0.0985,
+      "low": 0.0862,
+      "high": 0.11234
+     },
+     "valid_day": null,
+     "valid_says_better": {
+      "hits": 98,
+      "simulations": 2000,
+      "rate": 0.049,
+      "low": 0.040374,
+      "high": 0.059356
+     },
+     "valid_says_worse": {
+      "hits": 99,
+      "simulations": 2000,
+      "rate": 0.0495,
+      "low": 0.040827,
+      "high": 0.0599
+     }
+    }
+   }
+  }
+ }
+}

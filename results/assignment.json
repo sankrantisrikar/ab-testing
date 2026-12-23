@@ -1,0 +1,324 @@
+{
+ "about": {
+  "date": "2026-12-23T22:41:59+00:00",
+  "commit": "e4d9160",
+  "machine": "Apple M4, 10 cores, Darwin 27.0.0",
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "seed": 2026,
+  "workers": 3,
+  "seconds": 7,
+  "load_average_before_and_after": [
+   4.2,
+   4.1
+  ]
+ },
+ "settings": {
+  "split_alpha": 0.001,
+  "split_simulations": 100000,
+  "days": 28,
+  "users_per_day": 1000
+ },
+ "split": [
+  {
+   "treatment_share": 0.5,
+   "lost": 0.0,
+   "once_at_the_end": {
+    "hits": 112,
+    "simulations": 100000,
+    "rate": 0.00112,
+    "low": 0.00093098,
+    "high": 0.0013474,
+    "at_most": 0.001,
+    "holds": true
+   },
+   "chi_square_every_day": {
+    "hits": 997,
+    "simulations": 100000,
+    "rate": 0.00997,
+    "low": 0.0093728,
+    "high": 0.010605,
+    "at_most": 0.001,
+    "holds": false
+   },
+   "always_valid": {
+    "hits": 13,
+    "simulations": 100000,
+    "rate": 0.00013,
+    "low": 7.5978e-05,
+    "high": 0.00022243,
+    "at_most": 0.001,
+    "holds": true
+   }
+  },
+  {
+   "treatment_share": 0.5,
+   "lost": 0.01,
+   "once_at_the_end": {
+    "hits": 715,
+    "simulations": 100000,
+    "rate": 0.00715,
+    "low": 0.0066464,
+    "high": 0.0076915
+   },
+   "chi_square_every_day": {
+    "hits": 2456,
+    "simulations": 100000,
+    "rate": 0.02456,
+    "low": 0.023619,
+    "high": 0.025538
+   },
+   "always_valid": {
+    "hits": 124,
+    "simulations": 100000,
+    "rate": 0.00124,
+    "low": 0.0010402,
+    "high": 0.0014781
+   }
+  },
+  {
+   "treatment_share": 0.5,
+   "lost": 0.02,
+   "once_at_the_end": {
+    "hits": 5294,
+    "simulations": 100000,
+    "rate": 0.05294,
+    "low": 0.051569,
+    "high": 0.054345
+   },
+   "chi_square_every_day": {
+    "hits": 10174,
+    "simulations": 100000,
+    "rate": 0.10174,
+    "low": 0.099882,
+    "high": 0.10363
+   },
+   "always_valid": {
+    "hits": 1052,
+    "simulations": 100000,
+    "rate": 0.01052,
+    "low": 0.0099062,
+    "high": 0.011171
+   }
+  },
+  {
+   "treatment_share": 0.5,
+   "lost": 0.05,
+   "once_at_the_end": {
+    "hits": 82699,
+    "simulations": 100000,
+    "rate": 0.82699,
+    "low": 0.82463,
+    "high": 0.82932
+   },
+   "chi_square_every_day": {
+    "hits": 87031,
+    "simulations": 100000,
+    "rate": 0.87031,
+    "low": 0.86821,
+    "high": 0.87238
+   },
+   "always_valid": {
+    "hits": 56099,
+    "simulations": 100000,
+    "rate": 0.56099,
+    "low": 0.55791,
+    "high": 0.56406
+   },
+   "median_day_of_alarm": 27.0
+  },
+  {
+   "treatment_share": 0.5,
+   "lost": 0.1,
+   "once_at_the_end": {
+    "hits": 100000,
+    "simulations": 100000,
+    "rate": 1.0,
+    "low": 0.99996,
+    "high": 1.0
+   },
+   "chi_square_every_day": {
+    "hits": 100000,
+    "simulations": 100000,
+    "rate": 1.0,
+    "low": 0.99996,
+    "high": 1.0
+   },
+   "always_valid": {
+    "hits": 100000,
+    "simulations": 100000,
+    "rate": 1.0,
+    "low": 0.99996,
+    "high": 1.0
+   },
+   "median_day_of_alarm": 8.0
+  },
+  {
+   "treatment_share": 0.1,
+   "lost": 0.0,
+   "once_at_the_end": {
+    "hits": 110,
+    "simulations": 100000,
+    "rate": 0.0011,
+    "low": 0.00091283,
+    "high": 0.0013255,
+    "at_most": 0.001,
+    "holds": true
+   },
+   "chi_square_every_day": {
+    "hits": 987,
+    "simulations": 100000,
+    "rate": 0.00987,
+    "low": 0.0092758,
+    "high": 0.010502,
+    "at_most": 0.001,
+    "holds": false
+   },
+   "always_valid": {
+    "hits": 15,
+    "simulations": 100000,
+    "rate": 0.00015,
+    "low": 9.0908e-05,
+    "high": 0.00024749,
+    "at_most": 0.001,
+    "holds": true
+   }
+  },
+  {
+   "treatment_share": 0.1,
+   "lost": 0.01,
+   "once_at_the_end": {
+    "hits": 243,
+    "simulations": 100000,
+    "rate": 0.00243,
+    "low": 0.0021434,
+    "high": 0.0027549
+   },
+   "chi_square_every_day": {
+    "hits": 1230,
+    "simulations": 100000,
+    "rate": 0.0123,
+    "low": 0.011635,
+    "high": 0.013002
+   },
+   "always_valid": {
+    "hits": 39,
+    "simulations": 100000,
+    "rate": 0.00039,
+    "low": 0.00028532,
+    "high": 0.00053306
+   }
+  },
+  {
+   "treatment_share": 0.1,
+   "lost": 0.02,
+   "once_at_the_end": {
+    "hits": 1004,
+    "simulations": 100000,
+    "rate": 0.01004,
+    "low": 0.0094406,
+    "high": 0.010677
+   },
+   "chi_square_every_day": {
+    "hits": 2868,
+    "simulations": 100000,
+    "rate": 0.02868,
+    "low": 0.027663,
+    "high": 0.029733
+   },
+   "always_valid": {
+    "hits": 155,
+    "simulations": 100000,
+    "rate": 0.00155,
+    "low": 0.0013246,
+    "high": 0.0018137
+   }
+  },
+  {
+   "treatment_share": 0.1,
+   "lost": 0.05,
+   "once_at_the_end": {
+    "hits": 21582,
+    "simulations": 100000,
+    "rate": 0.21582,
+    "low": 0.21328,
+    "high": 0.21838
+   },
+   "chi_square_every_day": {
+    "hits": 29908,
+    "simulations": 100000,
+    "rate": 0.29908,
+    "low": 0.29625,
+    "high": 0.30193
+   },
+   "always_valid": {
+    "hits": 6649,
+    "simulations": 100000,
+    "rate": 0.06649,
+    "low": 0.064962,
+    "high": 0.068051
+   }
+  },
+  {
+   "treatment_share": 0.1,
+   "lost": 0.1,
+   "once_at_the_end": {
+    "hits": 96618,
+    "simulations": 100000,
+    "rate": 0.96618,
+    "low": 0.96504,
+    "high": 0.96728
+   },
+   "chi_square_every_day": {
+    "hits": 97676,
+    "simulations": 100000,
+    "rate": 0.97676,
+    "low": 0.97581,
+    "high": 0.97768
+   },
+   "always_valid": {
+    "hits": 85231,
+    "simulations": 100000,
+    "rate": 0.85231,
+    "low": 0.8501,
+    "high": 0.8545
+   },
+   "median_day_of_alarm": 19.0
+  }
+ ],
+ "hashing": {
+  "experiments": 2000,
+  "users": 5000,
+  "ids": "user-0, user-1, ...",
+  "split_check_below_5_percent": {
+   "hits": 98,
+   "simulations": 2000,
+   "rate": 0.049,
+   "low": 0.040374,
+   "high": 0.059356,
+   "at_most": 0.05,
+   "holds": true
+  },
+  "split_p_values_uniform_ks_p": 0.065204,
+  "false_positive": {
+   "hits": 90,
+   "simulations": 2000,
+   "rate": 0.045,
+   "low": 0.036754,
+   "high": 0.054991,
+   "at_most": 0.05,
+   "holds": true
+  },
+  "pairs_of_experiments_dependent": {
+   "hits": 58,
+   "simulations": 1000,
+   "rate": 0.058,
+   "low": 0.045133,
+   "high": 0.07425,
+   "at_most": 0.05,
+   "holds": true
+  },
+  "same_arm_in_two_experiments": 0.49986
+ }
+}

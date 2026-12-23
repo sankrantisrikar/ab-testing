@@ -1,0 +1,650 @@
+{
+ "about": {
+  "date": "2026-12-23T22:41:51+00:00",
+  "commit": "e4d9160",
+  "machine": "Apple M4, 10 cores, Darwin 27.0.0",
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "seed": 2026,
+  "workers": 3,
+  "seconds": 18,
+  "load_average_before_and_after": [
+   4.2,
+   4.2
+  ]
+ },
+ "settings": {
+  "alpha": 0.05,
+  "simulations": 10000,
+  "covariate_check_alpha": 0.001
+ },
+ "cuped": [
+  {
+   "correlation": 0.0,
+   "skewed": false,
+   "users": 2000,
+   "effect_in_sd": 0.1,
+   "variance_removed": -5.3644e-05,
+   "variance_removed_error": 0.00090118,
+   "variance_removed_theory": 0.0,
+   "bias_in_sd": -0.00010904,
+   "bias_error": 0.00087143,
+   "coverage": {
+    "hits": 9499,
+    "simulations": 10000,
+    "rate": 0.9499,
+    "low": 0.94545,
+    "high": 0.95401,
+    "at_least": 0.95,
+    "holds": true
+   },
+   "power_plain": {
+    "hits": 6100,
+    "simulations": 10000,
+    "rate": 0.61,
+    "low": 0.6004,
+    "high": 0.61952
+   },
+   "power_cuped": {
+    "hits": 6103,
+    "simulations": 10000,
+    "rate": 0.6103,
+    "low": 0.6007,
+    "high": 0.61981
+   }
+  },
+  {
+   "correlation": 0.3,
+   "skewed": false,
+   "users": 2000,
+   "effect_in_sd": 0.1,
+   "variance_removed": 0.090554,
+   "variance_removed_error": 0.0093203,
+   "variance_removed_theory": 0.09,
+   "bias_in_sd": -0.00010231,
+   "bias_error": 0.0008372,
+   "coverage": {
+    "hits": 9490,
+    "simulations": 10000,
+    "rate": 0.949,
+    "low": 0.94451,
+    "high": 0.95314,
+    "at_least": 0.95,
+    "holds": true
+   },
+   "power_plain": {
+    "hits": 6042,
+    "simulations": 10000,
+    "rate": 0.6042,
+    "low": 0.59458,
+    "high": 0.61374
+   },
+   "power_cuped": {
+    "hits": 6462,
+    "simulations": 10000,
+    "rate": 0.6462,
+    "low": 0.63677,
+    "high": 0.65551
+   }
+  },
+  {
+   "correlation": 0.5,
+   "skewed": false,
+   "users": 2000,
+   "effect_in_sd": 0.1,
+   "variance_removed": 0.25628,
+   "variance_removed_error": 0.012284,
+   "variance_removed_theory": 0.25,
+   "bias_in_sd": 2.1921e-05,
+   "bias_error": 0.00075887,
+   "coverage": {
+    "hits": 9499,
+    "simulations": 10000,
+    "rate": 0.9499,
+    "low": 0.94545,
+    "high": 0.95401,
+    "at_least": 0.95,
+    "holds": true
+   },
+   "power_plain": {
+    "hits": 6092,
+    "simulations": 10000,
+    "rate": 0.6092,
+    "low": 0.5996,
+    "high": 0.61872
+   },
+   "power_cuped": {
+    "hits": 7294,
+    "simulations": 10000,
+    "rate": 0.7294,
+    "low": 0.72061,
+    "high": 0.73802
+   }
+  },
+  {
+   "correlation": 0.7,
+   "skewed": false,
+   "users": 2000,
+   "effect_in_sd": 0.1,
+   "variance_removed": 0.4959,
+   "variance_removed_error": 0.010163,
+   "variance_removed_theory": 0.49,
+   "bias_in_sd": 0.00049566,
+   "bias_error": 0.00062425,
+   "coverage": {
+    "hits": 9496,
+    "simulations": 10000,
+    "rate": 0.9496,
+    "low": 0.94514,
+    "high": 0.95372,
+    "at_least": 0.95,
+    "holds": true
+   },
+   "power_plain": {
+    "hits": 6156,
+    "simulations": 10000,
+    "rate": 0.6156,
+    "low": 0.60602,
+    "high": 0.62509
+   },
+   "power_cuped": {
+    "hits": 8856,
+    "simulations": 10000,
+    "rate": 0.8856,
+    "low": 0.87921,
+    "high": 0.89169
+   }
+  },
+  {
+   "correlation": 0.9,
+   "skewed": false,
+   "users": 2000,
+   "effect_in_sd": 0.1,
+   "variance_removed": 0.81127,
+   "variance_removed_error": 0.0072055,
+   "variance_removed_theory": 0.81,
+   "bias_in_sd": 0.00042642,
+   "bias_error": 0.00038148,
+   "coverage": {
+    "hits": 9524,
+    "simulations": 10000,
+    "rate": 0.9524,
+    "low": 0.94805,
+    "high": 0.9564,
+    "at_least": 0.95,
+    "holds": true
+   },
+   "power_plain": {
+    "hits": 6103,
+    "simulations": 10000,
+    "rate": 0.6103,
+    "low": 0.6007,
+    "high": 0.61981
+   },
+   "power_cuped": {
+    "hits": 9993,
+    "simulations": 10000,
+    "rate": 0.9993,
+    "low": 0.99856,
+    "high": 0.99966
+   }
+  },
+  {
+   "correlation": 0.58998,
+   "skewed": true,
+   "users": 2000,
+   "effect_in_sd": 0.1,
+   "variance_removed": 0.35284,
+   "variance_removed_error": 0.014795,
+   "variance_removed_theory": 0.34808,
+   "bias_in_sd": 1.5222e-05,
+   "bias_error": 0.00069877,
+   "coverage": {
+    "hits": 9532,
+    "simulations": 10000,
+    "rate": 0.9532,
+    "low": 0.94888,
+    "high": 0.95717,
+    "at_least": 0.95,
+    "holds": true
+   },
+   "power_plain": {
+    "hits": 6209,
+    "simulations": 10000,
+    "rate": 0.6209,
+    "low": 0.61135,
+    "high": 0.63036
+   },
+   "power_cuped": {
+    "hits": 8001,
+    "simulations": 10000,
+    "rate": 0.8001,
+    "low": 0.79215,
+    "high": 0.80782
+   }
+  }
+ ],
+ "covariate_moved": [
+  {
+   "covariate_moved": 0.0,
+   "true_effect": 0.1,
+   "users": 2000,
+   "correlation": 0.7,
+   "average_estimate": 0.099995,
+   "average_estimate_error": 0.00062569,
+   "bias_theory": -0.0,
+   "coverage_cuped": {
+    "hits": 9503,
+    "simulations": 10000,
+    "rate": 0.9503,
+    "low": 0.94586,
+    "high": 0.95439
+   },
+   "coverage_plain": {
+    "hits": 9516,
+    "simulations": 10000,
+    "rate": 0.9516,
+    "low": 0.94722,
+    "high": 0.95564,
+    "at_least": 0.95,
+    "holds": true
+   },
+   "check_alarm": {
+    "hits": 9,
+    "simulations": 10000,
+    "rate": 0.0009,
+    "low": 0.00047358,
+    "high": 0.0017097
+   }
+  },
+  {
+   "covariate_moved": 0.05,
+   "true_effect": 0.1,
+   "users": 2000,
+   "correlation": 0.7,
+   "average_estimate": 0.064883,
+   "average_estimate_error": 0.00062536,
+   "bias_theory": -0.035,
+   "coverage_cuped": {
+    "hits": 8007,
+    "simulations": 10000,
+    "rate": 0.8007,
+    "low": 0.79276,
+    "high": 0.80841
+   },
+   "coverage_plain": {
+    "hits": 9503,
+    "simulations": 10000,
+    "rate": 0.9503,
+    "low": 0.94586,
+    "high": 0.95439,
+    "at_least": 0.95,
+    "holds": true
+   },
+   "check_alarm": {
+    "hits": 145,
+    "simulations": 10000,
+    "rate": 0.0145,
+    "low": 0.012337,
+    "high": 0.017036
+   }
+  },
+  {
+   "covariate_moved": 0.1,
+   "true_effect": 0.1,
+   "users": 2000,
+   "correlation": 0.7,
+   "average_estimate": 0.029684,
+   "average_estimate_error": 0.0006257,
+   "bias_theory": -0.07,
+   "coverage_cuped": {
+    "hits": 4086,
+    "simulations": 10000,
+    "rate": 0.4086,
+    "low": 0.399,
+    "high": 0.41827
+   },
+   "coverage_plain": {
+    "hits": 9508,
+    "simulations": 10000,
+    "rate": 0.9508,
+    "low": 0.94639,
+    "high": 0.95487,
+    "at_least": 0.95,
+    "holds": true
+   },
+   "check_alarm": {
+    "hits": 1465,
+    "simulations": 10000,
+    "rate": 0.1465,
+    "low": 0.13971,
+    "high": 0.15357
+   }
+  },
+  {
+   "covariate_moved": 0.2,
+   "true_effect": 0.1,
+   "users": 2000,
+   "correlation": 0.7,
+   "average_estimate": -0.039587,
+   "average_estimate_error": 0.00062984,
+   "bias_theory": -0.14,
+   "coverage_cuped": {
+    "hits": 91,
+    "simulations": 10000,
+    "rate": 0.0091,
+    "low": 0.0074182,
+    "high": 0.011159
+   },
+   "coverage_plain": {
+    "hits": 9528,
+    "simulations": 10000,
+    "rate": 0.9528,
+    "low": 0.94847,
+    "high": 0.95679,
+    "at_least": 0.95,
+    "holds": true
+   },
+   "check_alarm": {
+    "hits": 8840,
+    "simulations": 10000,
+    "rate": 0.884,
+    "low": 0.87758,
+    "high": 0.89013
+   }
+  },
+  {
+   "covariate_moved": 0.5,
+   "true_effect": 0.1,
+   "users": 2000,
+   "correlation": 0.7,
+   "average_estimate": -0.25009,
+   "average_estimate_error": 0.00064646,
+   "bias_theory": -0.35,
+   "coverage_cuped": {
+    "hits": 0,
+    "simulations": 10000,
+    "rate": 0.0,
+    "low": 0.0,
+    "high": 0.000384
+   },
+   "coverage_plain": {
+    "hits": 9485,
+    "simulations": 10000,
+    "rate": 0.9485,
+    "low": 0.94399,
+    "high": 0.95266,
+    "at_least": 0.95,
+    "holds": true
+   },
+   "check_alarm": {
+    "hits": 10000,
+    "simulations": 10000,
+    "rate": 1.0,
+    "low": 0.99962,
+    "high": 1.0
+   }
+  }
+ ],
+ "ratio": [
+  {
+   "users": 200,
+   "treatment_share": 0.5,
+   "true_ratio": 0.08125,
+   "false_positive_delta": {
+    "hits": 574,
+    "simulations": 10000,
+    "rate": 0.0574,
+    "low": 0.053009,
+    "high": 0.062131,
+    "at_most": 0.05,
+    "holds": false
+   },
+   "false_positive_naive": {
+    "hits": 1461,
+    "simulations": 10000,
+    "rate": 0.1461,
+    "low": 0.13931,
+    "high": 0.15316,
+    "at_most": 0.05,
+    "holds": false
+   },
+   "coverage_delta": {
+    "hits": 9461,
+    "simulations": 10000,
+    "rate": 0.9461,
+    "low": 0.9415,
+    "high": 0.95036,
+    "at_least": 0.95,
+    "holds": true
+   },
+   "coverage_naive": {
+    "hits": 8529,
+    "simulations": 10000,
+    "rate": 0.8529,
+    "low": 0.84582,
+    "high": 0.85971,
+    "at_least": 0.95,
+    "holds": false
+   },
+   "delta_se_over_real_spread": 0.98225,
+   "naive_se_over_real_spread": 0.74309
+  },
+  {
+   "users": 200,
+   "treatment_share": 0.1,
+   "true_ratio": 0.08125,
+   "false_positive_delta": {
+    "hits": 1226,
+    "simulations": 10000,
+    "rate": 0.1226,
+    "low": 0.11632,
+    "high": 0.12917,
+    "at_most": 0.05,
+    "holds": false
+   },
+   "false_positive_naive": {
+    "hits": 1727,
+    "simulations": 10000,
+    "rate": 0.1727,
+    "low": 0.16542,
+    "high": 0.18023,
+    "at_most": 0.05,
+    "holds": false
+   },
+   "coverage_delta": {
+    "hits": 8774,
+    "simulations": 10000,
+    "rate": 0.8774,
+    "low": 0.87083,
+    "high": 0.88368,
+    "at_least": 0.95,
+    "holds": false
+   },
+   "coverage_naive": {
+    "hits": 8188,
+    "simulations": 10000,
+    "rate": 0.8188,
+    "low": 0.81113,
+    "high": 0.82623,
+    "at_least": 0.95,
+    "holds": false
+   },
+   "delta_se_over_real_spread": 0.8713,
+   "naive_se_over_real_spread": 0.72615
+  },
+  {
+   "users": 1000,
+   "treatment_share": 0.5,
+   "true_ratio": 0.08125,
+   "false_positive_delta": {
+    "hits": 502,
+    "simulations": 10000,
+    "rate": 0.0502,
+    "low": 0.04609,
+    "high": 0.054655,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "false_positive_naive": {
+    "hits": 1464,
+    "simulations": 10000,
+    "rate": 0.1464,
+    "low": 0.13961,
+    "high": 0.15346,
+    "at_most": 0.05,
+    "holds": false
+   },
+   "coverage_delta": {
+    "hits": 9477,
+    "simulations": 10000,
+    "rate": 0.9477,
+    "low": 0.94316,
+    "high": 0.95189,
+    "at_least": 0.95,
+    "holds": true
+   },
+   "coverage_naive": {
+    "hits": 8509,
+    "simulations": 10000,
+    "rate": 0.8509,
+    "low": 0.84378,
+    "high": 0.85775,
+    "at_least": 0.95,
+    "holds": false
+   },
+   "delta_se_over_real_spread": 0.99885,
+   "naive_se_over_real_spread": 0.74382
+  },
+  {
+   "users": 1000,
+   "treatment_share": 0.1,
+   "true_ratio": 0.08125,
+   "false_positive_delta": {
+    "hits": 692,
+    "simulations": 10000,
+    "rate": 0.0692,
+    "low": 0.064389,
+    "high": 0.074341,
+    "at_most": 0.05,
+    "holds": false
+   },
+   "false_positive_naive": {
+    "hits": 1486,
+    "simulations": 10000,
+    "rate": 0.1486,
+    "low": 0.14176,
+    "high": 0.15571,
+    "at_most": 0.05,
+    "holds": false
+   },
+   "coverage_delta": {
+    "hits": 9321,
+    "simulations": 10000,
+    "rate": 0.9321,
+    "low": 0.927,
+    "high": 0.93687,
+    "at_least": 0.95,
+    "holds": false
+   },
+   "coverage_naive": {
+    "hits": 8400,
+    "simulations": 10000,
+    "rate": 0.84,
+    "low": 0.83268,
+    "high": 0.84705,
+    "at_least": 0.95,
+    "holds": false
+   },
+   "delta_se_over_real_spread": 0.97563,
+   "naive_se_over_real_spread": 0.74005
+  },
+  {
+   "users": 5000,
+   "treatment_share": 0.5,
+   "true_ratio": 0.08125,
+   "false_positive_delta": {
+    "hits": 474,
+    "simulations": 10000,
+    "rate": 0.0474,
+    "low": 0.043406,
+    "high": 0.051741,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "false_positive_naive": {
+    "hits": 1440,
+    "simulations": 10000,
+    "rate": 0.144,
+    "low": 0.13726,
+    "high": 0.15102,
+    "at_most": 0.05,
+    "holds": false
+   },
+   "coverage_delta": {
+    "hits": 9474,
+    "simulations": 10000,
+    "rate": 0.9474,
+    "low": 0.94285,
+    "high": 0.95161,
+    "at_least": 0.95,
+    "holds": true
+   },
+   "coverage_naive": {
+    "hits": 8482,
+    "simulations": 10000,
+    "rate": 0.8482,
+    "low": 0.84103,
+    "high": 0.8551,
+    "at_least": 0.95,
+    "holds": false
+   },
+   "delta_se_over_real_spread": 1.0017,
+   "naive_se_over_real_spread": 0.74353
+  },
+  {
+   "users": 5000,
+   "treatment_share": 0.1,
+   "true_ratio": 0.08125,
+   "false_positive_delta": {
+    "hits": 525,
+    "simulations": 10000,
+    "rate": 0.0525,
+    "low": 0.048298,
+    "high": 0.057046,
+    "at_most": 0.05,
+    "holds": true
+   },
+   "false_positive_naive": {
+    "hits": 1452,
+    "simulations": 10000,
+    "rate": 0.1452,
+    "low": 0.13843,
+    "high": 0.15224,
+    "at_most": 0.05,
+    "holds": false
+   },
+   "coverage_delta": {
+    "hits": 9439,
+    "simulations": 10000,
+    "rate": 0.9439,
+    "low": 0.93922,
+    "high": 0.94824,
+    "at_least": 0.95,
+    "holds": true
+   },
+   "coverage_naive": {
+    "hits": 8413,
+    "simulations": 10000,
+    "rate": 0.8413,
+    "low": 0.83401,
+    "high": 0.84833,
+    "at_least": 0.95,
+    "holds": false
+   },
+   "delta_se_over_real_spread": 1.0004,
+   "naive_se_over_real_spread": 0.74582
+  }
+ ]
+}

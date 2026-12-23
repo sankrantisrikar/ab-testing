@@ -49,11 +49,24 @@ flowchart LR
 All results are simulated. Brackets show the 95% simulation error. ✕ marks a broken promise.
 
 <!-- table:main -->
+| Nothing changed. How often is an effect claimed? | Common practice | This engine | Promised |
+| --- | ---: | ---: | ---: |
+| Looking 20 times | ✕ 24.7% (24.3 to 25.1) | 1.1% (1.0 to 1.2) | at most 5% |
+| Looking 100 times | ✕ 37.3% (36.8 to 37.7) | 1.5% (1.4 to 1.6) | at most 5% |
+| Clicks per session, counted as if sessions were independent | ✕ 14.6% (14.0 to 15.3) | 5.0% (4.6 to 5.5) | 5% |
+| 10% treated and twice as noisy, with an equal-variance t-test | ✕ 24.7% (23.9 to 25.6) | 5.0% (4.5 to 5.4) | 5% |
+| Split check read every day for 28 days | ✕ 1.00% (0.94 to 1.06) | 0.01% (0.01 to 0.02) | at most 0.1% |
 <!-- end -->
 
 **What safety costs.** An ordinary test planned for 2,500 users and 80% power, on a bell-shaped metric:
 
 <!-- table:cost -->
+| True effect / planned | Ordinary power at 2,500 | Always-valid power at 2,500 | Always-valid: users for 80% power | Average users used | Estimate at the stop / truth |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.5 | 28.8% (27.9 to 29.7) | 9.8% (9.2 to 10.4) | over 15,000 |  |  |
+| 1 | 80.4% (79.6 to 81.2) | 50.9% (49.9 to 51.9) | 4,200 | 2,551 | 1.39 |
+| 1.5 | 98.8% (98.6 to 99.0) | 91.7% (91.2 to 92.2) | 1,900 | 1,225 | 1.32 |
+| 2 | 100.0% (99.9 to 100.0) | 99.8% (99.7 to 99.9) | 1,150 | 766 | 1.27 |
 <!-- end -->
 
 - **If the effect is exactly as planned, the always-valid method needs up to 4,200 users instead of 2,500** for the same power, though it uses about 2,550 on average. Limited to 2,500 users it finds the effect half of the time, not 80%.
@@ -72,7 +85,7 @@ NTESTS automated tests, including these attempts to break it:
 
 | Attempt | Result |
 |---|---|
-| Peek 100 times at 40,000 experiments without an effect | Ordinary interval fooled in LOOK100. An exact calculation that shares no code says 37.4% |
+| Peek 100 times at 40,000 experiments without an effect | Ordinary interval fooled in 37.3%. An exact calculation that shares no code says 37.4% |
 | Compare every estimator with SciPy or statsmodels | Agree: Welch, regression with a covariate, errors clustered by user, sample size, chi-square |
 | Give the always-valid method small, skewed, uneven data | **It fails**, see above. Even splits and later first looks help |
 | Drop light users from one arm | The estimate is fooled, the split alarm rings |
@@ -107,7 +120,7 @@ NTESTS automated tests, including these attempts to break it:
 | `make demo` | The app, on a free local port |
 | `make test` | All tests. Browser tests are skipped if no browser is installed |
 | `make lint` | Style, and that every table matches its result file |
-| `make bench` | Every simulation, about 5 minutes, then refreshes the tables |
+| `make bench` | Every simulation, about 3 minutes, then refreshes the tables |
 | `make mutants` | Plants 18 bugs and checks that the tests notice |
 | `make record` | Re-creates the screenshot, video and replay |
 

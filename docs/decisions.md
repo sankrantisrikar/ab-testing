@@ -53,3 +53,12 @@ It assumes:
 ## Out of scope
 
 More than two arms, many metrics with multiple-testing control, group-sequential designs, returning users whose outcome keeps growing, interference between users, quantile metrics, and any real product data. All data is simulated.
+
+## Changes made while building
+
+- **More simulations for the peeking table.** The first run used 10,000 experiments, and every ordinary rate was a little below the exact calculation (13.5% against 14.2% for 5 looks). All rows share the same experiments, so this could be one unlucky draw or a bug. 40,000 experiments with other seeds agreed with the exact values. The table now uses 40,000. The first 10,000 are kept, not replaced.
+- **The failures stayed in.** The always-valid interval broke its promise for skewed spending with 10% treated. Welch did too. Nothing was tuned afterwards. The app shows both in its last step.
+- **No fix for skew was added.** Capping very large values is common, but it changes the question being asked. It is left as an exercise.
+- **The split alternative.** Its prior spreads about one percentage point around the plan. It was fixed before the simulations. It makes the check slower than a single chi-square test at the end, and the table shows by how much.
+- **One planted bug was missed at first:** a split prior centred on 50% whatever the plan. The check stays honest with that bug, but goes blind for uneven plans. A test for a 10% plan was added.
+- **Demo runs are picked by hand.** The page therefore reports what happens in 2,000 other runs of the same scenario.

@@ -40,5 +40,5 @@ People look at A/B tests every day and stop when they see a win. An ordinary 95%
 
 ## Resume bullets
 
-- Built an A/B testing engine in Python with hashed assignment, CUPED, delta-method ratio metrics and always-valid sequential intervals; in 40,000 simulated experiments, 100 looks raised false positives of an ordinary interval to LOOK100, against VALID100 for the sequential one.
+- Built an A/B testing engine in Python with hashed assignment, CUPED, delta-method ratio metrics and always-valid sequential intervals; in 40,000 simulated experiments, 100 looks raised false positives of an ordinary interval to 37.3%, against 1.5% for the sequential one.
 - Validated every statistical claim with 10,000 to 100,000 seeded simulations per setting and against SciPy, statsmodels and an exact calculation; published the failure cases, including 18% error on very skewed metrics with a 10% treatment arm.

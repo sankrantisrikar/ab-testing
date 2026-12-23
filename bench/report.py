@@ -34,6 +34,11 @@ def with_error(rate: dict, digits: int = 1) -> str:
     return text if rate.get("holds", True) else f"✕ {text}"
 
 
+def against_5_percent(rate: dict) -> str:
+    """For common practice, which promises 5% but was saved without a verdict."""
+    return with_error(rate | {"holds": rate["low"] <= 0.05})
+
+
 def share(value: float) -> str:
     return percent(value, 0)
 
@@ -289,10 +294,15 @@ def main_table() -> str:
     return table(
         ["Nothing changed. How often is an effect claimed?", "Common practice", "This engine", "Promised"],
         [
-            ["Looking 20 times", with_error(looks[20]["fixed"]), with_error(looks[20]["always_valid"]), "at most 5%"],
+            [
+                "Looking 20 times",
+                against_5_percent(looks[20]["fixed"]),
+                with_error(looks[20]["always_valid"]),
+                "at most 5%",
+            ],
             [
                 "Looking 100 times",
-                with_error(looks[100]["fixed"]),
+                against_5_percent(looks[100]["fixed"]),
                 with_error(looks[100]["always_valid"]),
                 "at most 5%",
             ],
